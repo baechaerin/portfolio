@@ -12,11 +12,12 @@
 /* header */
 
 header{
-    
     position: fixed;
+    font-family: var(--font-en1);
     width: 100%;
     padding: 1vw 1.5vw;
     background-color: transparent;
+    z-index: 10;
 }
 header .h-wrap{
     display: flex;
@@ -47,18 +48,19 @@ header .contact{
     font-weight: 500;
     font-size: 0.9rem;
     text-transform: uppercase;
+}
+header .contact a{
 
 }
 header .contact .link-area:hover{
-    background: #f2294a;
-    border: 1px solid #f2294a;
+    background: #232323;
+    border: 1px solid #232323;
     color: #fff;
 }
 header .contact .link-area{
     border: 1px solid rgba(0, 0, 0, 0.5);
-    padding: .5vw 1vw;
+    padding: .3vw .8vw;
     border-radius: 2rem;
-    display: inline-block;
 }
 
 
@@ -72,12 +74,14 @@ header .contact .link-area{
 
 
 /* footer */
-.footer{
-}
+/* .footer{
+    font-family: var(--font-en1);
+} */
 .footer .container{
 }
 .footer .info-wrap{
-    padding: 5vh 0;
+
+    padding: 5vw 4vw;
     border-top: 1px solid rgba(0, 0, 0, 0.5);
 }
 .footer .info-wrap h2{
@@ -86,5 +90,5 @@ header .contact .link-area{
 }
 .footer .info-wrap p{
     font-size: 1rem;
-    line-height: 1.2;
+    line-height: 1.8;
 }

@@ -2,8 +2,8 @@
     --font-kr:'General Sans', sans-serif, 'Noto Sans KR';
     --font-en:'Montserrat', 'Noto Sans KR', sans-serif;
 
-    --font-en1:'su','pretand', sans-serif;
-    --font-kr1:'pretand', sans-serif;
+    --font-kr1:'pretand', sans-serif, 'Noto Sans KR';
+    --font-en1:'su', 'pretand', sans-serif;
 }
 
 *{margin:0;padding:0;font:inherit;color:inherit;}
@@ -19,6 +19,8 @@ ul{list-style: none;}
 /* font-family: 'Montserrat', sans-serif; */
 /* font-family: 'Noto Sans KR', sans-serif; */
 /* 초기세팅 */
+
+
 body{
     color: #232323;
     font-size: 16px;
