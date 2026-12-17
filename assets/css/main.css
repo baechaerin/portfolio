@@ -266,6 +266,10 @@
 
 /* ===== 모바일: 배너 1개씩 ===== */
 @media (max-width: 768px) {
+    header .logo{
+        font-size: 1.6rem;
+    }
+
     .sc-05 .banner-wrap .banner-list{
         padding: 0 5vw;
         gap: 10vw;
