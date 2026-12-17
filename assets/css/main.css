@@ -264,7 +264,29 @@
 
 
 
+/* ===== 모바일: 배너 1개씩 ===== */
+@media (max-width: 768px) {
+    .sc-05 .banner-wrap .banner-list{
+        padding: 0 5vw;
+        gap: 10vw;
+    }
+    .sc-05 .banner-wrap .banner-item{
+        width: 100%;
+    }
+    .sc-05 .banner-wrap .banner-item .img-box{
+        height: 120vw;
+        margin-bottom: 0;
+    }
+    .sc-05 .banner-wrap .banner-item .img-box:hover{
+        border-radius: 2rem;
+    }
 
+    .sc-04 .text-slide{
+        font-size: 0.9rem;
+        letter-spacing: 0.3rem;
+        padding: 2.5vw 0;
+    }
+}
 
 
 
