@@ -99,17 +99,32 @@ $(function(){
             scale: 1.25, ease: 'none',
         }, 0);
     } else {
-        // 모바일: 고정 없이 양옆이 열리며 커짐
-        gsap.to('.sc-hero .hero-media .media-box', {
-            clipPath: 'inset(0% 0% round 1.2rem)',
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '.sc-hero .hero-media',
-                start: 'top 90%',
-                end: 'center center',
-                scrub: 1,
-            },
-        });
+        // 모바일: 화면 고정 + GIF 크기에서 시작해 화면 가득 채움
+        ScrollTrigger.config({ ignoreMobileResize: true });
+
+        const box = document.querySelector('.sc-hero .hero-media .media-box');
+        const startClip = () => {
+            const w = box.offsetWidth, h = box.offsetHeight;
+            const gifH = w * 564 / 800;
+            const y = Math.max(0, (h - gifH) / 2 / h * 100);
+            return `inset(${y}% 5% round 1.2rem)`;
+        };
+
+        gsap.fromTo(box,
+            { clipPath: startClip },
+            {
+                clipPath: 'inset(0% 0% round 0rem)',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.sc-hero .hero-media',
+                    start: 'top top',
+                    end: '+=100%',
+                    pin: true,
+                    scrub: 1,
+                    invalidateOnRefresh: true,
+                },
+            }
+        );
     }
 
     gsap.to('.sc-hero .hero-title', {
