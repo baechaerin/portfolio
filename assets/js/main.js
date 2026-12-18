@@ -79,21 +79,38 @@ $(function(){
         opacity: 0, y: 20, duration: 0.8, stagger: 0.1,
     }, '-=0.6');
 
-    const heroMedia = gsap.timeline({
-        scrollTrigger: {
-            trigger: '.sc-hero .hero-media',
-            start: 'top top',
-            end: '+=100%',
-            pin: true,
-            scrub: 1,
-        },
-    });
-    heroMedia.to('.sc-hero .hero-media .media-box', {
-        clipPath: 'inset(0% 0% round 0rem)', ease: 'none',
-    });
-    heroMedia.from('.sc-hero .hero-media .media-box img', {
-        scale: 1.25, ease: 'none',
-    }, 0);
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+    if (!isMobile) {
+        // PC: 화면 고정 + GIF가 화면 가득 커짐
+        const heroMedia = gsap.timeline({
+            scrollTrigger: {
+                trigger: '.sc-hero .hero-media',
+                start: 'top top',
+                end: '+=100%',
+                pin: true,
+                scrub: 1,
+            },
+        });
+        heroMedia.to('.sc-hero .hero-media .media-box', {
+            clipPath: 'inset(0% 0% round 0rem)', ease: 'none',
+        });
+        heroMedia.from('.sc-hero .hero-media .media-box img', {
+            scale: 1.25, ease: 'none',
+        }, 0);
+    } else {
+        // 모바일: 고정 없이 양옆이 열리며 커짐
+        gsap.to('.sc-hero .hero-media .media-box', {
+            clipPath: 'inset(0% 0% round 1.2rem)',
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.sc-hero .hero-media',
+                start: 'top 90%',
+                end: 'center center',
+                scrub: 1,
+            },
+        });
+    }
 
     gsap.to('.sc-hero .hero-title', {
         yPercent: -20,
