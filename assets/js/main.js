@@ -68,6 +68,42 @@ $(function(){
     sc01.to('.sc-01 .img-box .txt',{
         xPercent:-200,
     },'a')
+
+     // ===== 상단 히어로 =====
+    gsap.registerPlugin(ScrollTrigger);
+
+    introMotion.from('.sc-hero .hero-title .line span', {
+        yPercent: 110, duration: 1, ease: 'power4.out', stagger: 0.12,
+    }, '-=0.2');
+    introMotion.from('.sc-hero .hero-label, .sc-hero .hero-desc, .sc-hero .hero-scroll', {
+        opacity: 0, y: 20, duration: 0.8, stagger: 0.1,
+    }, '-=0.6');
+
+    const heroMedia = gsap.timeline({
+        scrollTrigger: {
+            trigger: '.sc-hero .hero-media',
+            start: 'top top',
+            end: '+=100%',
+            pin: true,
+            scrub: 1,
+        },
+    });
+    heroMedia.to('.sc-hero .hero-media .media-box', {
+        clipPath: 'inset(0% 0% round 0rem)', ease: 'none',
+    });
+    heroMedia.from('.sc-hero .hero-media .media-box img', {
+        scale: 1.25, ease: 'none',
+    }, 0);
+
+    gsap.to('.sc-hero .hero-title', {
+        yPercent: -20,
+        scrollTrigger: {
+            trigger: '.sc-hero .hero-text',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1,
+        },
+    });
     
 
 })
