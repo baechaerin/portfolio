@@ -373,9 +373,13 @@
     .sc-hero .hero-title .line:nth-child(2){ text-align: left; }
     .sc-hero .hero-desc{ font-size: 0.95rem; margin-top: 6vw; }
     .sc-hero .hero-scroll{ display: none; }
-    .sc-hero .hero-media .media-box{
-        clip-path: inset(25% 8% round 1.2rem);
-        background-color: #f2284a;
+    .sc-hero .hero-media{
+        height: auto;
+        padding: 0 5vw 15vw;
     }
-    .sc-hero .hero-media .media-box img{ object-fit: contain; }
+    .sc-hero .hero-media .media-box{
+        height: auto;
+        aspect-ratio: 800 / 564;
+        clip-path: inset(0% 12% round 1.2rem);
+    }
 }
